@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { useMemories } from '../hooks/useMemories';
 import { formatMonthLabel, getMonthKey, groupMemoriesByMonth } from '../lib/memories';
+import { navigate } from '../lib/navigation';
 import styles from './MemoriesScreen.module.css';
 
 function formatNextUpload(date) {
@@ -62,7 +63,7 @@ export default function MemoriesScreen() {
           className={styles.backButton}
           type="button"
           onClick={() => {
-            window.location.href = '/';
+            navigate('/');
           }}
         >
           back

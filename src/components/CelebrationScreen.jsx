@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useTimer } from '../hooks/useTimer';
+import { navigate } from '../lib/navigation';
 import MemoriesPasswordOverlay from './MemoriesPasswordOverlay';
 import styles from './CelebrationScreen.module.css';
 
@@ -48,7 +49,7 @@ export default function CelebrationScreen() {
       {showPassword && (
         <MemoriesPasswordOverlay
           onUnlock={() => {
-            window.location.href = '/memories';
+            navigate('/memories');
           }}
           onCancel={() => setShowPassword(false)}
         />

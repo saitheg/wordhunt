@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { navigate } from '../lib/navigation';
 import { supabase } from '../lib/supabase';
 
 export default function ResetScreen() {
@@ -58,7 +59,7 @@ export default function ResetScreen() {
       <p style={{ marginTop: '20px', minHeight: '20px', fontWeight: 'bold' }}>{status}</p>
       
       <button 
-        onClick={() => window.location.href = '/'} 
+        onClick={() => navigate('/')} 
         style={{ marginTop: '40px', background: 'transparent', border: '1px solid var(--water-light)', color: 'var(--water-light)', padding: '8px 16px', borderRadius: '4px', cursor: 'pointer' }}
       >
         return home

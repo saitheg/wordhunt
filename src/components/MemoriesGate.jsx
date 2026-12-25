@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { isMemoriesUnlocked } from '../lib/memories';
+import { navigate } from '../lib/navigation';
 import MemoriesPasswordOverlay from './MemoriesPasswordOverlay';
 import MemoriesScreen from './MemoriesScreen';
 import styles from './MemoriesScreen.module.css';
@@ -16,7 +17,7 @@ export default function MemoriesGate() {
       <MemoriesPasswordOverlay
         onUnlock={() => setUnlocked(true)}
         onCancel={() => {
-          window.location.href = '/';
+          navigate('/');
         }}
       />
     </div>
