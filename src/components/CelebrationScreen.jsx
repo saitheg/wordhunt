@@ -1,8 +1,11 @@
+import { useState } from 'react';
 import { useTimer } from '../hooks/useTimer';
+import MemoriesPasswordOverlay from './MemoriesPasswordOverlay';
 import styles from './CelebrationScreen.module.css';
 
 export default function CelebrationScreen() {
   const { days, hours, minutes, seconds } = useTimer();
+  const [showPassword, setShowPassword] = useState(false);
 
   return (
     <div className={styles.container}>
@@ -32,7 +35,24 @@ export default function CelebrationScreen() {
             <span className={styles.label}>Seconds</span>
           </div>
         </div>
+
+        <button
+          className={styles.memoriesButton}
+          type="button"
+          onClick={() => setShowPassword(true)}
+        >
+          memories
+        </button>
       </div>
+
+      {showPassword && (
+        <MemoriesPasswordOverlay
+          onUnlock={() => {
+            window.location.href = '/memories';
+          }}
+          onCancel={() => setShowPassword(false)}
+        />
+      )}
     </div>
   );
 }

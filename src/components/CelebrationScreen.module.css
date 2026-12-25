@@ -3,6 +3,8 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  flex: 1;
+  min-height: 0;
   height: 100%;
   padding: 20px;
   /* Western Air Temple vibe - warm stone tones */
@@ -92,4 +94,25 @@
   font-size: 1.2rem;
   color: var(--earth-brown);
   text-shadow: 0 1px 1px rgba(255,255,255,0.5);
+}
+
+.memoriesButton {
+  margin-top: 28px;
+  min-height: 48px;
+  min-width: 180px;
+  padding: 12px 24px;
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--earth-brown);
+  border: 2px solid var(--earth-brown);
+  border-radius: 12px;
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.15), inset 0 2px 4px rgba(255,255,255,0.8);
+}
+
+.memoriesButton:active {
+  transform: translateY(2px);
 }
